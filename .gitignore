@@ -1,4 +1,5 @@
-# ---- Cluster / server-side folders ----
+# ---- Cluster-only files ----
+*.sh
 env/
 cache/
 EdgeTAM/
@@ -8,39 +9,31 @@ data/
 results/
 distill_logs/
 logs/
-outputs/
-
-# ---- Slurm ----
 slurm-*.out
 *.out
 *.err
+edgetam_distill.yaml
+clips.txt
 
-# ---- Model weights / large files ----
+# ---- Large files (except the exported models) ----
 *.pt
 *.pth
 *.ckpt
-*.safetensors
-*.tflite
-*.onnx
+!models/*.pt
 *.mp4
 *.mov
 *.MOV
-*.avi
 *.zip
 *.tar
 *.tar.gz
 
-# ---- Python ----
+# ---- Python / editors / OS ----
 __pycache__/
 *.py[cod]
-*.egg-info/
 .ipynb_checkpoints/
-
-# ---- Editors / OS ----
 .vscode/
 .idea/
 .DS_Store
-Thumbs.db
 
 # ---- Secrets ----
 .env

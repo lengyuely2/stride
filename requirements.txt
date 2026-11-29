@@ -1,0 +1,9 @@
+torch
+torchvision
+timm
+opencv-python
+numpy
+pillow
+hydra-core
+iopath
+pandas
