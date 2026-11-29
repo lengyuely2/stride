@@ -594,6 +594,8 @@ def main():
                     help="joint tracking without any motion logic (non-overlap only)")
     ap.add_argument("--no-correct", action="store_true",
                     help="joint tracking with identity assignment but no auto-correction clicks")
+    ap.add_argument("--ckpt", default=None,
+                    help="checkpoint to load instead of the model's default (e.g. a distilled EdgeTAM)")
     ap.add_argument("--fps", type=float, default=15.0)
     args = ap.parse_args()
     X, Y, OUT = args.x, args.y, args.out
@@ -612,7 +614,7 @@ def main():
             sys.exit(f"Click ({px}, {py}) is outside the {w}x{h} frame - check x/y order in clips.txt")
 
     cfg, ckpt = MODELS[args.model]
-    ckpt = os.path.join(ROOT, ckpt)
+    ckpt = args.ckpt if args.ckpt else os.path.join(ROOT, ckpt)
     if not os.path.exists(ckpt):
         sys.exit(f"Checkpoint not found: {ckpt}")
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -805,7 +807,7 @@ def main():
         wr.writerows(rows)
     print("saved", csv_path)
 
-    label = args.model
+    label = args.model + (" (" + os.path.basename(os.path.dirname(os.path.dirname(args.ckpt))) + ")" if args.ckpt else "")
     if args.motion:
         label += " + motion" + ("" if args.no_reprompt else " + reprompt")
     if joint:
