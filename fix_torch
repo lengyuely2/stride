@@ -1,0 +1,18 @@
+#!/bin/bash
+# fix_torch.sh — make torch and torchvision a matching pair again.
+# Installing the training packages (tensordict) upgraded torch but left the old torchvision,
+# which gives "operator torchvision::nms does not exist". This reinstalls both together
+# (CUDA 12.6 build, matches `module load cuda/12.6`; works on A100 and L40S).
+#   cd ~/stride && bash fix_torch.sh
+set -e
+ROOT=/home/ppsridhar_umass_edu/stride
+PY=$ROOT/env/bin/python
+$PY -m pip install -q --upgrade torch torchvision --index-url https://download.pytorch.org/whl/cu126
+$PY -m pip install -q --upgrade tensordict
+$PY - <<'PYEOF'
+import torch, torchvision, timm, tensordict
+import sam2.modeling.backbones.timm  # the import that failed
+print("torch", torch.__version__, "| torchvision", torchvision.__version__,
+      "| tensordict", tensordict.__version__, "| timm", timm.__version__)
+print("OK: torch and torchvision match")
+PYEOF
