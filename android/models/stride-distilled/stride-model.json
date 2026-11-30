@@ -1,0 +1,42 @@
+{
+  "model": "STRIDE distilled EdgeTAM",
+  "source_commit": "386d45f8662207b99e2c75e2dc7a2b97544486e1",
+  "checkpoint": "edgetam_distilled.pt",
+  "checkpoint_sha256": "50a3a4fbfcc7d024e4ccb7ae7889b6d5378a37d8060d98e1cac0f3360bb81901",
+  "parity": {
+    "encoder_rmse": [
+      1.7215858179042698e-06,
+      3.276802544860402e-07,
+      1.9335345768922707e-06,
+      1.7215810430570855e-06
+    ],
+    "prompt_single": {
+      "iou": 1.0,
+      "reference_pixels": 1116,
+      "export_pixels": 1116
+    },
+    "prompt_pair": {
+      "iou": 1.0,
+      "reference_pixels": 5091,
+      "export_pixels": 5091
+    },
+    "memory_encoder_rmse": 1.4776874195376877e-05,
+    "attention_rmse": 6.305379429250024e-06,
+    "next_frame": {
+      "iou": 1.0,
+      "reference_pixels": 5154,
+      "export_pixels": 5154
+    },
+    "bank_3_rmse": 2.9692017733395915e-07,
+    "bank_7_rmse": 3.264132999447611e-07
+  },
+  "assets": {
+    "decoder_pair.onnx": "52a5e3d3c6d17481e59baac5e19798ecd7fcdf8aa1fb2c985d103cff4e3e51ee",
+    "decoder_single.onnx": "d530d77034345fa3ab49f1280a655270767d9c2ab4b1ab61744ed35dae9bf94a",
+    "encoder.onnx": "25872e8f6fb838ad54e621a2f10dcc6db6c646e848acb86d27b47da89f98a007",
+    "memory_attention.onnx": "d5cbb83b2cceb8f333973637155e5b607565a580b64b9d489971546a8dd0f45a",
+    "memory_encoder.onnx": "40a7535615ebfe853d3e6c0b0a1a4a4ca4c73449273e4d3a1e07afc1f196ccb6",
+    "spatial_positions.bin": "03a5b0f931068291498201521185e719ff70ed98701ced5b86c6b45a848babb2",
+    "temporal_positions.bin": "9123f0868a2b3f2c95989230fd57c6868e9263d9de40dd2949ce371e0b2e84d1"
+  }
+}

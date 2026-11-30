@@ -1,0 +1,8 @@
+/build/
+*.apk
+*.idsig
+*.keystore
+*.jks
+local.properties
+!/demo/pepper-cans.mp4
+!/demo/left-can-tracked.mp4

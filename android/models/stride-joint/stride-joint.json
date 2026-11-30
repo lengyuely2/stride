@@ -1,0 +1,13 @@
+{
+  "source_checkpoint_sha256": "50a3a4fbfcc7d024e4ccb7ae7889b6d5378a37d8060d98e1cac0f3360bb81901",
+  "parity_rmse": {
+    "points_1_prior_0": 6.300648692558752e-06,
+    "points_2_prior_1": 3.2441766961710528e-06,
+    "points_4_prior_0": 8.608381904195994e-06,
+    "points_4_prior_1": 5.8113546401727945e-06
+  },
+  "assets": {
+    "joint_heads.onnx": "32588def2b679a1099e507d4da1d9f549861d363e7477e1410c494aac7cf65df",
+    "joint_memory.onnx": "5cedbe0046c3065f64b28bc346e0acfb6bdc672563a47d2f88d30fa26e88f735"
+  }
+}
