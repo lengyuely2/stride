@@ -13,6 +13,15 @@ Open [the recorded tablet result](demo/left-can-tracked.mp4) for the full 89-sec
 
 This result comes from the saved-video mode on a Xiaomi Pad 6. Live camera mode takes the latest available frame. A separate test with two clear cookie containers lost the selected target and briefly highlighted background packaging. That test did not isolate the effect of processor speed.
 
+## Cookie-package tracking on the tablet
+
+Both runs use the same 27-second video of two identical cookie packages. Only the initial target selection changes.
+
+- [Watch the left-package run](demo/cookie-left-tracked.mp4). At about 23 s, the right package covers the selected left package. The box returns to the left package when it reappears at about 24.1 s.
+- [Watch the right-package run](demo/cookie-right-tracked.mp4). At about 22.4 s, the box disappears as the selected package is lifted and moved to the left. It returns at about 24.6 s, after the package is placed back on the right.
+
+Both packages finish on their original sides.
+
 ## Build and install
 
 Use Python 3.9+, JDK 17 and the Android SDK. Install SDK packages `platforms;android-28`, `build-tools;28.0.3` and `platform-tools` through SDK Manager. Point `ANDROID_HOME` at the SDK directory or supply `--sdk-root`. Run these commands from the repository root with an ARM64 Android 8.0+ device connected and USB debugging enabled.
